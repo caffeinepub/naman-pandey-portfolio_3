@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ─────────────────────────────────────────────── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Teal-based palette */
+    --background: 0.98 0.004 95;
+    --foreground: 0.18 0.03 195;
+
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.03 195;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.03 195;
+
+    /* Primary: deep teal */
+    --primary: 0.45 0.1 185;
+    --primary-foreground: 0.98 0 0;
+
+    /* Secondary: light teal tint */
+    --secondary: 0.92 0.04 185;
+    --secondary-foreground: 0.35 0.08 185;
+
+    --muted: 0.95 0.01 185;
+    --muted-foreground: 0.5 0.04 185;
+
+    /* Accent: warm blush for contrast */
+    --accent: 0.88 0.05 185;
+    --accent-foreground: 0.3 0.1 185;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.03 185;
+    --input: 0.88 0.03 185;
+    --ring: 0.45 0.1 185;
+
+    --chart-1: 0.55 0.14 185;
+    --chart-2: 0.65 0.12 200;
+    --chart-3: 0.7 0.1 170;
+    --chart-4: 0.6 0.15 210;
+    --chart-5: 0.5 0.12 190;
+
+    --sidebar: 0.96 0.02 185;
+    --sidebar-foreground: 0.18 0.03 195;
+    --sidebar-primary: 0.45 0.1 185;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.9 0.04 185;
+    --sidebar-accent-foreground: 0.35 0.08 185;
+    --sidebar-border: 0.88 0.03 185;
+    --sidebar-ring: 0.45 0.1 185;
+
+    /* Portfolio custom tokens */
+    --teal: 0.5 0.12 185;
+    --teal-dark: 0.38 0.1 185;
+    --teal-light: 0.88 0.07 185;
+    --cream: 0.97 0.008 90;
+    --warm-off-white: 0.98 0.004 95;
+    --text-primary: 0.18 0.03 195;
+    --text-secondary: 0.42 0.06 185;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Satoshi", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--teal));
+    border-radius: 3px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Fraunces", serif;
+  }
+
+  .font-sans-cabinet {
+    font-family: "Cabinet Grotesk", sans-serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-teal {
+    background: linear-gradient(
+      135deg,
+      oklch(0.5 0.12 185) 0%,
+      oklch(0.38 0.1 200) 100%
+    );
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      160deg,
+      oklch(0.97 0.008 90) 0%,
+      oklch(0.94 0.03 185) 60%,
+      oklch(0.9 0.06 185) 100%
+    );
+  }
+
+  .section-alt {
+    background: oklch(0.96 0.02 185);
+  }
+}
